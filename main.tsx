@@ -36,6 +36,7 @@ function Panel({
   index?: number;
 }) {
   const [url, set] = useState("");
+  const [unsupported, warn] = useState(false);
   const ref = useRef<HTMLVideoElement>(null);
   const frame = clip?.frames[index ?? 0];
   useEffect(() => () => URL.revokeObjectURL(url), [url]);
@@ -64,10 +65,13 @@ function Panel({
           }
         />
       </label>
+      {url && unsupported && (
+        <p role="alert">Preview unavailable. Try H.264 MP4 or VP8 WebM for video overlays.</p>
+      )}
       {url && (
         <div className="preview">
-          <video ref={ref} controls={!frame} muted playsInline src={url} />
-          {p && (
+          <video onError={() => warn(true)} onLoadedMetadata={() => warn(false)} ref={ref} controls={!frame} muted playsInline src={url} />
+          {p && !unsupported && (
             <svg viewBox="0 0 100 100" preserveAspectRatio="none">
               {[
                 [11, 12],
@@ -197,8 +201,8 @@ function Studio() {
             {pair.gap.toFixed(1)}° mean joint difference ·{" "}
             {pair.offset.toFixed(2)} s timing offset
           </h2>
-          Largest difference at {names[pair.joint].toLowerCase()} (reference
-          side). Positive timing means the matched practice pose comes later.
+          {pair.gap > 0 && <>Largest difference at {names[pair.joint].toLowerCase()} (reference side). </>}
+          Positive timing means the matched practice pose comes later.
           <div className="chart">
             {r.path.map((p, k) => (
               <span
@@ -222,8 +226,8 @@ function Studio() {
             Scrub through aligned poses. Taller bars mean larger differences
             (0–180°).
           </p>
-          Revisit{" "}
-          {worst?.map((p) => (
+          {pair && worst?.[0]?.gap === 0 ? "No measured angle differences" : "Revisit "}
+          {worst?.filter((p) => p.gap > 0).map((p) => (
             <button key={p.k} onClick={() => seek(p.k)}>
               {r.reference.frames[p.i].t.toFixed(2)}s · {p.gap.toFixed(1)}°
             </button>

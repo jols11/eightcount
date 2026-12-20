@@ -53,7 +53,9 @@ One unique clip, one untimed 4 Hz warm-up, then one run per setting on macOS 15.
 
 Higher sampling found more poses but a smaller usable fraction. Coverage was low on this archival footage. No ground truth for pose accuracy was available. A separate FastAPI TestClient smoke check passed the same clip transcoded with OpenCV to MP4 into both fields at 4 Hz and returned HTTP 200 with 34 matched pairs. Different encodings can affect detection.
 
-All 15 automated tests passed, covering geometry, confidence, mirroring, time shifts, tempo, validation and a stubbed API response. The TypeScript production build passed. The synthetic benchmark shifts timestamps of 40 identical feature vectors in sequence by −0.5, +0.25 and +1 s and recovers all offsets with zero maximum error. This checks timestamp arithmetic. A separate test inserts a repeated starting pose and checks recovered lag. Independent dancer pairs and browser playback still need validation.
+All 15 automated tests passed, covering geometry, confidence, mirroring, time shifts, tempo, validation and a stubbed API response. The TypeScript production build passed. The synthetic benchmark shifts timestamps of 40 identical feature vectors in sequence by −0.5, +0.25 and +1 s and recovers all offsets with zero maximum error. This checks timestamp arithmetic. A separate test inserts a repeated starting pose and checks recovered lag. A local headless Chrome run loaded two VP8 WebM copies of the same film, posted to the real endpoint, and scrubbed both previews to 10.68 seconds. The screenshot shows this self-comparison at 6 Hz. Codec changes affect coverage. Independent dancer pairs still need validation.
+
+![Paired WebM previews and synchronized pose overlays on the public-domain Edison film](docs/studio.png)
 
 ## Privacy and limits
 
