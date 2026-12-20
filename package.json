@@ -1,0 +1,29 @@
+{
+  "name": "eightcount",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "tsc --noEmit --jsx react-jsx --strict --skipLibCheck --module preserve --target es2022 main.tsx && vite build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jols11/eightcount.git"
+  },
+  "keywords": [],
+  "author": "",
+  "bugs": {
+    "url": "https://github.com/jols11/eightcount/issues"
+  },
+  "homepage": "https://github.com/jols11/eightcount#readme",
+  "dependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "host": "macOS-15.4-arm64-arm-64bit",
+  "runs": [
+    {
+      "hz": 4,
+      "sampled": 145,
+      "usable": 47,
+      "seconds": 1.858867500035558,
+      "throughput": 78.00448391142797,
+      "coverage": 0.32413793103448274
+    },
+    {
+      "hz": 8,
+      "sampled": 289,
+      "usable": 79,
+      "seconds": 3.805128665990196,
+      "throughput": 75.95012557211241,
+      "coverage": 0.27335640138408307
+    }
+  ],
+  "synthetic": [
+    {
+      "lag": -0.5,
+      "max_error": 0.0
+    },
+    {
+      "lag": 0.25,
+      "max_error": 0.0
+    },
+    {
+      "lag": 1,
+      "max_error": 0.0
+    }
+  ],
+  "maxrss": 199098368
+}

@@ -1,0 +1,128 @@
+body {
+  background:
+    radial-gradient(ellipse at 80% 0, #352447, transparent 60%), #121015;
+  color: #fffaf6;
+  font: 16px/1.6 system-ui;
+  margin: 0;
+  min-height: 100vh;
+}
+main {
+  width: min(92%, 1080px);
+  margin: auto;
+  padding: 4vh 0;
+}
+header,
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+header {
+  font-weight: 800;
+  font-size: 24px;
+  border-bottom: 1px solid #ffffff35;
+  padding-bottom: 18px;
+}
+small {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #cdff75;
+}
+h1 {
+  font-size: clamp(46px, 8vw, 94px);
+  line-height: 1;
+  letter-spacing: -0.065em;
+  margin: 6vh 0 0;
+}
+em {
+  font-family: Georgia;
+  color: #e6bdff;
+  font-weight: 400;
+}
+p {
+  color: #d2c9da;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+  gap: 16px;
+}
+section {
+  border-radius: 18px;
+  background: #242029;
+  border: 1px solid #ffffff22;
+  padding: 20px;
+  min-width: 0;
+}
+section label {
+  text-transform: capitalize;
+  font-weight: 650;
+  font-size: 22px;
+}
+input[type="file"] {
+  display: block;
+  margin: 16px 0;
+  max-width: 100%;
+}
+button,
+select,
+::file-selector-button {
+  font: inherit;
+  padding: 10px 16px;
+  background: #443a50;
+  color: white;
+  border: none;
+  border-radius: 32px;
+  cursor: pointer;
+  margin: 4px;
+}
+button {
+  background: #ceff73;
+  color: #18200f;
+  font-weight: 700;
+}
+footer {
+  padding: 18px 0;
+}
+video {
+  display: block;
+  width: 100%;
+}
+.preview {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: auto;
+}
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.chart {
+  display: flex;
+  height: 112px;
+  align-items: end;
+  border-bottom: 1px solid gray;
+}
+.chart span {
+  flex: 1;
+  background: #db9aff;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: #cdff75;
+}
+[role="alert"] {
+  color: #ffae98;
+}
